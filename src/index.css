@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Aura Brand Colors ── */
+  --color-aura-50: #ecfdf5;
+  --color-aura-100: #d1fae5;
+  --color-aura-200: #a7f3d0;
+  --color-aura-300: #6ee7b7;
+  --color-aura-400: #34d399;
+  --color-aura-500: #10b981;
+  --color-aura-600: #059669;
+  --color-aura-700: #047857;
+  --color-aura-800: #065f46;
+  --color-aura-900: #064e3b;
+  --color-aura-950: #022c22;
+
+  /* ── Surface Colors ── */
+  --color-surface-900: #0a0e1a;
+  --color-surface-800: #0f1629;
+  --color-surface-700: #151d35;
+  --color-surface-600: #1c2645;
+  --color-surface-500: #253054;
+  --color-surface-400: #334168;
+}
+
+/* Google Fonts loaded via index.html <link> tag */
+
+/* ── Animated Gradient Keyframes ── */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes stage-enter {
+  from { opacity: 0; transform: translateX(-20px) scale(0.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* ── Base Styles ── */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #0a0e1a;
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ── Scrollbar Styling ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.3);
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(16, 185, 129, 0.3);
+  color: #f1f5f9;
+}
+
+/* ── Glassmorphism Utilities ── */
+.glass {
+  background: rgba(15, 22, 41, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-subtle {
+  background: rgba(15, 22, 41, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.glass-strong {
+  background: rgba(10, 14, 26, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── Gradient Accent ── */
+.gradient-accent {
+  background: linear-gradient(135deg, #10b981, #06b6d4, #8b5cf6);
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #34d399, #22d3ee, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glow Effects ── */
+.glow-aura {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.15),
+              0 0 40px rgba(16, 185, 129, 0.05);
+}
+
+.glow-aura-strong {
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.3),
+              0 0 30px rgba(16, 185, 129, 0.1),
+              0 0 60px rgba(16, 185, 129, 0.05);
+}
+
+/* ── Prose (Markdown) ── */
+.prose-aura {
+  color: #cbd5e1;
+  line-height: 1.75;
+}
+
+.prose-aura h1, .prose-aura h2, .prose-aura h3, .prose-aura h4 {
+  color: #f1f5f9;
+  font-weight: 700;
+  margin-top: 2em;
+  margin-bottom: 0.75em;
+}
+
+.prose-aura h1 { font-size: 1.875rem; }
+.prose-aura h2 { font-size: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 0.5em; }
+.prose-aura h3 { font-size: 1.25rem; }
+
+.prose-aura p { margin-bottom: 1em; }
+
+.prose-aura a {
+  color: #34d399;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(52, 211, 153, 0.3);
+  transition: all 0.2s;
+}
+.prose-aura a:hover {
+  color: #6ee7b7;
+  border-bottom-color: rgba(110, 231, 183, 0.6);
+}
+
+.prose-aura code {
+  background: rgba(15, 22, 41, 0.8);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+  font-size: 0.875em;
+  font-family: 'JetBrains Mono', 'SF Mono', monospace;
+  color: #a78bfa;
+}
+
+.prose-aura pre {
+  background: rgba(10, 14, 26, 0.9);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  padding: 1em 1.25em;
+  overflow-x: auto;
+  margin: 1.25em 0;
+}
+
+.prose-aura pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #e2e8f0;
+  font-size: 0.85em;
+}
+
+.prose-aura table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+}
+
+.prose-aura th {
+  background: rgba(15, 22, 41, 0.8);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 0.6em 1em;
+  text-align: left;
+  font-weight: 600;
+  color: #f1f5f9;
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.prose-aura td {
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 0.5em 1em;
+  font-size: 0.9em;
+}
+
+.prose-aura tr:nth-child(even) {
+  background: rgba(15, 22, 41, 0.3);
+}
+
+.prose-aura blockquote {
+  border-left: 3px solid #10b981;
+  margin-left: 0;
+  padding: 0.75em 1em;
+  background: rgba(16, 185, 129, 0.05);
+  border-radius: 0 6px 6px 0;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.prose-aura ul, .prose-aura ol {
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+}
+
+.prose-aura li {
+  margin-bottom: 0.4em;
+}
+
+.prose-aura hr {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  margin: 2em 0;
+}
+
+.prose-aura strong {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.prose-aura em {
+  color: #94a3b8;
+}
+
+/* ── Animation Classes ── */
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out;
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+.animate-stage-enter {
+  animation: stage-enter 0.5s ease-out both;
+}
+
+/* ── Tooltip ── */
+.tooltip-wrapper {
+  position: relative;
+}
+
+.tooltip-wrapper::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 12px;
+  padding: 4px 10px;
+  background: rgba(15, 22, 41, 0.95);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #e2e8f0;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, margin-left 0.2s;
+}
+
+.tooltip-wrapper:hover::after {
+  opacity: 1;
+  margin-left: 16px;
+}
+
+/* ── Stage Status Indicators ── */
+.stage-pass { border-left: 3px solid #10b981; }
+.stage-fail { border-left: 3px solid #ef4444; }
+.stage-warning { border-left: 3px solid #f59e0b; }
+.stage-pending { border-left: 3px solid #475569; }
+
+/* ── Confidence Bar ── */
+.confidence-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease-out;
+}
+
+/* ── Electron Drag Region ── */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
